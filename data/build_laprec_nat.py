@@ -14,9 +14,10 @@ tp_nat_monthly):
     python build_laprec_nat.py <member> [<member> ...]
 
 -> unstacked/lmr_BE_on_all_laprec_v20261031/nat/ensemble/p_monthly_ens###.nc
-   + draws_nat_ens###.csv, and nat/elev.nc (symlink to oldBE).
+   + draws_nat_ens###.csv, and nat/elev.nc (a copy of the temperature round's).
 """
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -25,14 +26,13 @@ import xarray as xr
 import laprec_generator as g
 
 NAT_OUT = f'{g.OUT}/nat'
-P_OLD = f'{g.U}/lmr_seas_fullsplit_oldBE'
 
 if __name__ == '__main__':
     members = [int(m) for m in sys.argv[1:]]
     pool = g.load_pool()
     os.makedirs(f'{NAT_OUT}/ensemble', exist_ok=True)
     if not os.path.lexists(f'{NAT_OUT}/elev.nc'):
-        os.symlink(f'{P_OLD}/elev.nc', f'{NAT_OUT}/elev.nc')
+        shutil.copy(g.ELEV, f'{NAT_OUT}/elev.nc')
     for m in members:
         p, years, draws = g.nat_precip(m, pool)
         hist = (f'NAT precipitation of ens{m:03d}: whole LAPrec years (1900-2023) drawn '

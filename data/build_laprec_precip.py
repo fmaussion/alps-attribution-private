@@ -1,7 +1,7 @@
 """HIST forcing with LAPrec precipitation (see laprec_generator.py).
 
 Temperature: Mira's BE_on_all strand of the member (symlinked). Elevation:
-oldBE (symlinked). Precipitation: generated before 1900 (the member's own
+a copy of the temperature round's elev.nc. Precipitation: generated before 1900 (the member's own
 draws before 1850, the shared series 1850-1899), LAPrec 1900-2023, ERA5
 mapped to LAPrec 2024-2025.
 
@@ -12,6 +12,7 @@ mapped to LAPrec 2024-2025.
 Needs the pool file (python laprec_generator.py). Prints checks.
 """
 import os
+import shutil
 import sys
 
 import numpy as np
@@ -20,8 +21,7 @@ import xarray as xr
 
 import laprec_generator as g
 
-P_OLD = f'{g.U}/lmr_seas_fullsplit_oldBE'
-T_ROUND = f'{g.U}/lmr_seas_fullsplit_oldBE_BE_on_all'
+T_ROUND = g.T_ROUND
 
 
 def glacier_cells(pool):
@@ -55,7 +55,7 @@ if __name__ == '__main__':
     pool = g.load_pool()
     os.makedirs(f'{g.OUT}/ensemble', exist_ok=True)
     if not os.path.exists(f'{g.OUT}/elev.nc'):
-        os.symlink(f'{P_OLD}/elev.nc', f'{g.OUT}/elev.nc')
+        shutil.copy(g.ELEV, f'{g.OUT}/elev.nc')
 
     w, (ia, ja) = glacier_cells(pool)
     assert pool.laprec_covered.values[ia, ja].all(), 'a glacier cell is not covered by LAPrec'
@@ -80,11 +80,11 @@ if __name__ == '__main__':
         print('written', f)
 
         # --- checks
-        with xr.open_dataset(f, decode_times=g.TC) as chk, \
-                xr.open_dataset(f'{P_OLD}/ensemble/p_monthly_ens{m:03d}.nc', decode_times=g.TC) as old:
-            assert (chk.time.values == old.time.values).all()
-            assert np.allclose(chk.lat, old.lat) and np.allclose(chk.lon, old.lon)
-            assert chk.pr.dims == old.pr.dims
+        with xr.open_dataset(f, decode_times=g.TC) as chk:
+            assert chk.pr.dims == ('lat', 'lon', 'time')
+            assert np.array_equal(chk.lat, g.GRID_LAT) and np.array_equal(chk.lon, g.GRID_LON)
+            assert (chk['time.year'].values == np.repeat(years, 12)).all()
+            assert (chk['time.month'].values == np.tile(np.arange(1, 13), len(years))).all()
             assert np.isfinite(chk.pr.values).all() and (chk.pr.values >= 0).all()
         reg = pd.DataFrame(np.einsum('ij,ymij->ym', w, p), index=years, columns=range(1, 13))
         rows = {'generated 1-1849': stats(reg.loc[1:1849]),

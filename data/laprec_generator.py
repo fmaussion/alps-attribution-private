@@ -38,10 +38,17 @@ import laprec  # noqa: E402
 U = f'{ROOT}/data/unstacked'
 OUT = f'{U}/lmr_BE_on_all_laprec_v20261031'
 POOL_FILE = f'{OUT}/laprec_pool.nc'
-GRID_FILE = f'{U}/lmr_seas_fullsplit_oldBE/ensemble/p_monthly_ens010.nc'    # the 0.25 deg grid
+# The 0.25 deg grid of Mira's precipitation files (27 x 51 cells). The temperature
+# files and elev.nc are on a coarser grid (8 x 14).
+GRID_LAT = np.linspace(42.75, 49.25, 27)
+GRID_LON = np.linspace(4.75, 17.25, 51)
+T_ROUND = f'{U}/lmr_seas_fullsplit_oldBE_BE_on_all'
+ELEV = f'{T_ROUND}/elev.nc'     # elevation of the temperature grid, copied next to each forcing set
 HIST_T = f'{U}/lmr_seas_fullsplit_oldBE_BE_on_all/ensemble/tp_monthly_ens{{:03d}}.nc'
 NAT_T = f'{U}/lmr_seas_fullsplit_oldBE_newnat/ensemble/tp_nat_monthly_ens{{:03d}}.nc'
-STATS = f'{ROOT}/round5/filtered_ens/ens_pf3.5_mf5_lam12/glacier_statistics_reg11.csv'
+# Glacier positions and RGI areas, the weights of every "glacier-weighted" mean
+# (3784 glaciers: columns cenlon, cenlat, rgi_area_km2 of the round 5 glacier statistics).
+STATS = f'{OUT}/glacier_weights.csv'
 ERA5 = ('/home/users/fmaussion/www_oggm/climate/era5/monthly/v1.2/flattened/'
         'era5_tp_global_monthly_1940_2025_flat_glaciers_v2026.01.14.nc')
 POOL_Y0, POOL_Y1 = 1900, 2023
@@ -112,8 +119,7 @@ def _fill_uncovered(a, covered):
 
 
 def build_pool():
-    with xr.open_dataset(GRID_FILE, decode_times=TC) as ds:
-        glat, glon = ds.lat.values, ds.lon.values
+    glat, glon = GRID_LAT, GRID_LON
     data, lplon, lplat, years = laprec.load()
     valid = np.isfinite(data).all(axis=(0, 1))
     ny = len(years)

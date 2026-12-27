@@ -60,7 +60,7 @@ NAT_T = f'{U}/lmr_seas_fullsplit_oldBE_newnat/ensemble/tp_nat_monthly_ens{{:03d}
 NAT_P = f'{g.OUT}/nat/ensemble/p_monthly_ens{{:03d}}.nc'
 HIST_T = f'{U}/lmr_seas_fullsplit_oldBE_BE_on_all/ensemble/tp_monthly_ens010.nc'
 HIST_P = f'{g.OUT}/ensemble/p_monthly_ens010.nc'
-ELEV = f'{U}/lmr_seas_fullsplit_oldBE/elev.nc'
+ELEV = f'{U}/lmr_seas_fullsplit_oldBE_BE_on_all/elev.nc'
 MC_CSV = f'{ROOT}/climate_analysis/series/lmr_v2.1_annual_mcruns.csv'
 MIRA_MEMBERS = f'{g.OUT}/members_nat.txt'
 
