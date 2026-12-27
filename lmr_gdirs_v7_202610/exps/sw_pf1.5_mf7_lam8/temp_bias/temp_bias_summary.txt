@@ -1,0 +1,62 @@
+OGGM temperature bias file - diagnostic summary
+===============================================
+Created on 2026-10-24 22:07:28 with OGGM 1.6.4.dev92+g5e9f1332b
+Output file: /work/fmaussion/586588/out/temp_bias.csv
+
+Input files (1):
+    /work/fmaussion/586588/out/RGI62/b_240/L3/summary/glacier_statistics_11.csv
+Parameters:
+    min_glaciers      : 12
+    max_radius        : 10
+    err_fill_quantile : 0.9
+    rgi_region        : None
+    rgi_subregion     : ['11-01']
+
+Input glaciers
+--------------
+    in the input file(s)     :     3892  (      2089.0 km2)
+    used for this file       :     3889  (      2088.7 km2, 99.99% of the area)
+    MISSING from this file   :        3  (         0.2 km2, 0.01% of the area)
+        no calibrated temp_bias  :        3
+        no climate ref pixel     :        0
+    tasks the missing glaciers failed on:
+               2  simple_glacier_masks
+               1  mb_calibration_from_scalar_mb
+    with no valid reference MB error (weight set to the 0.9 quantile,
+        i.e. 652.5 kg m-2 yr-1) :        0
+
+Per RGI region
+--------------
+     reg   n_input    n_used n_missing  area_used_km2  area_miss_%
+      11      3892      3889         3         2088.7         0.01
+
+Climate grid
+------------
+    inferred grid spacing    : 1.0 x 1.0 deg
+    grid points with glaciers:       20
+    glaciers per grid point  : min 1, median 100, mean 194.4, max 716
+
+Grouping of the sparse grid points (min_glaciers = 12)
+------------------------------------------------------
+    grid points used as is (radius 0) :       15  (75.0%)
+    grid points grouped               :        5  (25.0%)
+    glaciers whose own grid point had to be grouped, i.e. which have
+        no bias of their own pixel    :       23  (0.6% of the used glaciers)
+    grid points per search radius:
+        radius  0 :       15
+        radius  1 :        5
+    grid points STILL below min_glaciers after radius 10: 0
+
+Final bias values (K)
+---------------------
+    column                              mean     std     min      5%     25%     50%     75%     95%     max   w_area*
+    median_temp_bias                  -3.501   1.546  -7.387  -6.118  -4.396  -3.087  -2.383  -1.798  -1.374    -2.856
+    median_temp_bias_w_area           -3.377   1.786  -8.432  -6.302  -4.081  -2.898  -2.123  -1.648  -1.607    -2.573
+    median_temp_bias_w_err            -3.414   1.537  -7.218  -6.110  -4.367  -3.053  -2.270  -1.798  -1.358    -2.775
+    median_temp_bias_grouped          -3.207   1.032  -5.424  -4.783  -3.930  -2.888  -2.684  -1.858  -1.374    -2.858
+    median_temp_bias_w_area_grouped   -2.952   1.125  -6.190  -4.421  -3.402  -2.898  -2.123  -1.648  -1.607    -2.574
+    median_temp_bias_w_err_grouped    -3.105   1.026  -5.374  -4.645  -3.765  -2.818  -2.444  -1.871  -1.358    -2.776
+    * w_area: mean weighted by the glacier area of the grid point.
+    The two columns OGGM reads are `median_temp_bias_w_err_grouped`
+    (per-glacier calibration) and `median_temp_bias_w_area_grouped`
+    (regional calibration, use_regional_avg=True).

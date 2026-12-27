@@ -1,0 +1,24 @@
+# OGGM environment: 
+## System info:
+    python: 3.11.10.final.0
+    python-bits: 64
+    OS: Linux
+    OS-release: 6.12.41
+    machine: x86_64
+    processor: x86_64
+## Packages info:
+    oggm: 0.1.dev1437+gab138ecd5
+    numpy: 2.1.3
+    scipy: 1.14.1
+    pandas: 2.2.3
+    geopandas: 1.0.1
+    netCDF4: 1.7.2
+    matplotlib: 3.9.2
+    rasterio: 1.4.2
+    fiona: 1.10.1
+    pyproj: 3.7.0
+    shapely: 2.0.6
+    xarray: 2024.10.0
+    dask: 2024.11.2
+    salem: 0.3.12.dev8+g84d7f7e
+    OGGM git identifier: 1f225ea773af04f1027be85e23ce6da11d2ca793

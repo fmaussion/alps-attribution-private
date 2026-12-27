@@ -1,0 +1,47 @@
+# the 18 test glaciers of lia_geometry (17 Leclercq + Aletsch)
+RGI60-11.01450  # Aletsch
+RGI60-11.03643
+RGI60-11.01328
+RGI60-11.00106  # Pasterze (WGMS profiles)
+RGI60-11.01346
+RGI60-11.00746
+RGI60-11.01238  # Rhone (WGMS)
+RGI60-11.03638
+RGI60-11.01974
+RGI60-11.00897  # Hintereisferner (WGMS)
+RGI60-11.03646
+RGI60-11.01270
+RGI60-11.01876  # Gries (WGMS)
+RGI60-11.01222
+RGI60-11.02916
+RGI60-11.00871
+RGI60-11.00124
+RGI60-11.00300  # Wurten (WGMS)
+# WGMS mass balance profiles, >= 10 years
+RGI60-11.00719  # Vernagt
+RGI60-11.00787  # Kesselwand
+RGI60-11.00781  # Jamtal
+RGI60-11.00804  # Silvretta
+RGI60-11.00843  # Claridenfirn
+RGI60-11.02704  # Allalin
+RGI60-11.02746  # Schwarzberg
+RGI60-11.02679  # Hohlaub
+RGI60-11.02774  # Gietro
+RGI60-11.02773  # Findelen
+RGI60-11.01834  # Careser
+RGI60-11.03135  # Ciardoney
+RGI60-11.01987  # Basodino
+RGI60-11.01704  # Fontana Bianca
+RGI60-11.00603  # Pendente
+RGI60-11.02671  # Kessjen
+RGI60-11.00289  # Goldberg
+RGI60-11.00251  # Kleinfleiss
+RGI60-11.00918  # Limmern
+RGI60-11.00892  # Plattalva
+RGI60-11.00002  # Hallstaetter
+RGI60-11.00190  # Zettalunitz
+RGI60-11.00619  # Malavalle
+RGI60-11.01863  # La Mare
+RGI60-11.00638  # Pizol
+RGI60-11.02072  # Plaine Morte
+RGI60-11.00116  # Venediger

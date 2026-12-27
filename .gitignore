@@ -1,0 +1,31 @@
+# This repository tracks the text of the project only: scripts, notes, READMEs,
+# run configuration and member lists. Data, glacier directories, model output,
+# figures and logs stay on disk and are not tracked.
+#
+# How it works: everything is ignored, then the wanted file types are allowed.
+
+*
+!*/
+
+!.gitignore
+!*.py
+!*.sh
+!*.md
+!*.ipynb
+!*.yml
+!*.yaml
+!*.cfg
+!*.txt
+
+# Never tracked, whatever the file type
+/igm_sideproject/
+/lia_geometry/oggm_adapbs/
+/comms/
+_sample_data/
+.cluster_env/
+.pytest_cache/
+.vscode/
+.ipynb_checkpoints/
+__pycache__/
+_wd*/
+_logs/

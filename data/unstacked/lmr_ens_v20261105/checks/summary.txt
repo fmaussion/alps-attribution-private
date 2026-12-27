@@ -1,0 +1,40 @@
+Noise structure (1500-1849, 112 cells):
+                           mira  ours_mc0.0
+std_cell_median           0.606       0.606
+r_cells_median            0.790       0.788
+r_cells_min               0.173       0.168
+eof1                      0.792       0.791
+eof2                      0.104       0.106
+eof3                      0.059       0.059
+lag1                      0.000       0.002
+skew                      0.002       0.000
+kurtosis                  0.214       0.191
+r_of_cross_cell_r         1.000       1.000
+ensmean_diff_31yr_std     0.000       0.007
+ensmean_diff_31yr_maxabs  0.000       0.026
+
+Across-member std of n-yr JJAS means (glacier-weighted, median over 1500-1849), K:
+            mira  mc0.0  mc1.0  mc1.5  lmr21_mcruns_annual
+window_yr                                                 
+1          0.614  0.612  0.629  0.650                0.187
+11         0.184  0.186  0.230  0.277                0.145
+31         0.109  0.110  0.167  0.222                0.131
+51         0.086  0.085  0.151  0.208                0.127
+101        0.062  0.060  0.136  0.194                0.122
+
+JJAS level (°C) and quantiles of the members' 1800-1849 means:
+                  mira   mc0.0   mc1.0   mc1.5
+mean 1500-1849  11.381  11.380  11.381  11.381
+mean 1800-1849  11.433  11.428  11.434  11.438
+P1              11.234  11.231  10.992  10.853
+P5              11.288  11.286  11.136  11.047
+P50             11.440  11.429  11.435  11.436
+P95             11.551  11.581  11.699  11.810
+P99             11.596  11.603  11.746  11.877
+
+Precipitation 1500-1849 (glacier-weighted), mean of 10 members:
+      annual_cv  r_Tjjas_Pjja  annual_mm
+mira      0.130        -0.305   1315.772
+ours      0.127        -0.309   1312.743
+
+NAT / HIST cut files == sources from 1850: all OK
