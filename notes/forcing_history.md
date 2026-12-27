@@ -478,11 +478,18 @@ tp_monthly_ens###.nc` (temperature only, years 1–2024, float32). Checked
     before 1850, == ens010 bit-for-bit from 1850. So **197 members have
     both HIST and NAT** (every NAT member has a strand). Round 7 still uses
     192.
-  - **To do for round 8:** unstack 201–205 into
-    `data/unstacked/lmr_seas_fullsplit_oldBE_BE_on_all/ensemble/`; build
-    their HIST precip (`data/build_laprec_precip.py`, NAT precip already
-    exists); add them to `members_hist.txt` (192 -> 197); run HIST for all
-    197.
+  - **Done 2026-12-27** (login node, OGGM clone at 413c8d22, used only for
+    `cfg.DAYS_IN_MONTH`): 201–205 unstacked into
+    `data/unstacked/lmr_seas_fullsplit_oldBE_BE_on_all/ensemble/` (205 files
+    there now; the 8 strands without NAT, 033–036 and 047–050, stay unused);
+    HIST precip built with `data/build_laprec_precip.py 201 202 203 204 205`
+    (log `data/_logs/laprec_hist_201_205_login_20261227.log`, NAT precip ==
+    HIST before 1850 for all five); `members_hist.txt` 192 -> 197, now the
+    same list as `members_nat.txt`. Same checks as on 2026-11-04 repeated on
+    the final files: all true.
+  - **Not done:** the HIST glacier runs of 201–205. Rounds 7 and 8 keep
+    their 192 HIST members (their `members.txt` copies are unchanged); the
+    next ensemble submitted with `round7/submit_ens.sh` takes all 197.
 - Every strand == its newnat NAT member **bit-for-bit for years < 1850**.
 - **All 200 strands are bit-identical from 1850 on**: one shared series,
   == the newnat `tp_monthly.nc` (strand 124) from 1850, and ==
@@ -597,6 +604,24 @@ series; the real alternative is pure BE from 1850 (or shifting LMR).
 1850–1885 is intended, and for one of the two cleaner options: each strand
 blending from its *own* LMR over 1850–1900, or pure BE from 1850. Not sent
 yet.
+
+**Closed (user, 2026-12-27): the climate data question is settled for now.**
+- Mira's series are the authoritative forcing of the paper: HIST
+  `lmr_seas_fullsplit_oldBE_BE_on_all`, NAT `lmr_seas_fullsplit_oldBE_newnat`,
+  also before 1850. Nothing newer was delivered after 2026-10-30.
+- Our own ensemble (round 8, `lmr_ens_v20261105`) is not the paper forcing.
+  It may come back as a sensitivity analysis.
+- The two known issues are accepted and become part of the paper's
+  narrative, they are not fixed in the data: (1) before 1850 the members are
+  one central LMR Seasonal summer series plus independent year-to-year noise,
+  which is not a true representation of the uncertainty (section "Low-frequency
+  spread" below); (2) the variability changes over the 1850–1900 blending
+  period (this section and the BE_on_all section).
+- Neither question goes to Mira: the one on the pre-1850 spread is answered
+  by the decision above, and the one on the 1850–1885 blend has lost its
+  relevance (user).
+- Mira's write-up of the NAT method (bias correction, blending onto LMR)
+  comes when it is ready.
 
 Attribution status (round 5): `round5/attribution/` copies of the round4
 scripts all ran, and `attribution.py` wrote

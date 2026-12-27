@@ -34,7 +34,7 @@ what was run, results, job ids, and the reasoning behind each decision.
   (`VARIABLES` / `STATIC_VARIABLES` at the top of the script).
 - Current forcing:
   - HIST T: `lmr_seas_fullsplit_oldBE_BE_on_all/ensemble/tp_monthly_ens###.nc` (205
-    strands in `orig/`; 201–205 not unstacked yet). Each
+    strands; 197 are used, the 8 without NAT are not: `members_hist.txt`). Each
     strand is its own NAT member before 1850 and one shared series from 1850 (== BE
     from 1900). JJAS type: one anomaly for all 12 months.
   - NAT T: `lmr_seas_fullsplit_oldBE_newnat/ensemble/tp_nat_monthly_ens###.nc`
@@ -42,7 +42,7 @@ what was run, results, job ids, and the reasoning behind each decision.
   - Precip: `lmr_BE_on_all_laprec_v20261031/` (HIST: LAPrec from 1900, ERA5 2024–25,
     resampled LAPrec years before; NAT in `nat/`, resampled). NAT == HIST before 1850.
   - Shifted NAT: `lmr_seas_fullsplit_oldBE_newnat_shift-<d>/` (`data/build_nat_shift.py`).
-  - **Round 8 forcing** `lmr_ens_v20261105/` (`data/build_lmr_ens.py`, README there): our own
+  - **Round 8 forcing (not the paper forcing, see the standing rules)** `lmr_ens_v20261105/` (`data/build_lmr_ens.py`, README there): our own
     LMR ensemble to 1849 (200 members, Mira's central + her noise structure with our seed +
     low-frequency offsets from the LMR v2.1 MC runs, scales `lmr_mc0.0/1.0/1.5`), `nat/` (her
     197 from 1850), `hist/` (one series from 1850). LMR and NAT members are not paired.
@@ -67,6 +67,13 @@ what was run, results, job ids, and the reasoning behind each decision.
 See `round7/README.md`, `round8/README.md`, `lmr_gdirs_v8_202610/README.md`, `adapbs/README.md`.
 
 ## Standing rules (user decisions)
+
+- **Mira's series are the authoritative forcing of the paper (2026-12-27)**, also before
+  1850: the current HIST / NAT sets above. Our own LMR ensemble (round 8) is at most a
+  sensitivity analysis. Two known issues are accepted and go into the paper's narrative,
+  not fixed in the data: before 1850 the members are one central LMR summer series plus
+  independent year-to-year noise (not a true uncertainty), and the variability changes
+  over the 1850–1900 blending period. No open question to Mira (`notes/forcing_history.md`).
 
 - **The attribution is always conditional** (permutation runs), never against the full
   NAT ensemble. Use 5 states, the 1850 NAT volume quantiles: ens023 / 007 / 083 / 169 / 118.
@@ -96,7 +103,7 @@ See `round7/README.md`, `round8/README.md`, `lmr_gdirs_v8_202610/README.md`, `ad
   The LIA area deficit (~−11%) is accepted for now.
 - Not done yet: the volume of vanished glaciers in the outline correction.
 
-## Status (2026-11-05)
+## Status (2026-11-05, updated 2026-12-27)
 
 - `perm_a5v10` done: conditional share 2025 = 52% (16–84% 41–69).
 - Shifted-NAT test (NAT cooler from 1850, ramp to 1900): share 2025 52 / 65 / 86% for
@@ -117,8 +124,10 @@ See `round7/README.md`, `round8/README.md`, `lmr_gdirs_v8_202610/README.md`, `ad
   (ref) has 0.72 × the target volume and 0.56–0.60 × Henz's ΔV; 95% of its area gain is beyond
   today's terminus (outlines 43%). Best: no rectangle + valley λ4 (ΔV 0.74–0.89, terminus
   ±30 m). Glen A: right shape but the extra volume is in today's glacier. > 10 km² stay at ~0.5–0.6.
-- HIST strands 201–205 have arrived (now 197 HIST = 197 NAT, not 192). To do
-  in `notes/forcing_history.md` (BE_on_all section).
+- HIST strands 201–205 are in the forcing since 2026-12-27 (197 HIST = 197 NAT). Rounds 7
+  and 8 were run with 192 HIST members; the next ensemble takes 197.
+- The folder is a git repository since 2026-12-27 (text files only, see `.gitignore`;
+  remote `fmaussion/alps-attribution-private`). `.cluster_env/run.sh` exists.
 
 ## notes/: the project log (moved verbatim from this file on 2026-11-02)
 
