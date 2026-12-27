@@ -74,7 +74,12 @@ See `round7/README.md`, `round8/README.md`, `lmr_gdirs_v8_202610/README.md`, `ad
   not fixed in the data: before 1850 the members are one central LMR summer series plus
   independent year-to-year noise (not a true uncertainty), and the variability changes
   over the 1850–1900 blending period. No open question to Mira (`notes/forcing_history.md`).
-
+- **Round 9 is a fresh start (2026-12-27)**: new gdirs with the latest OGGM, cleaner code.
+  Rounds 1–8 are frozen: do not repair or extend them, use them as the reference only.
+  New code imports nothing from them. Shared methods live in `alps_attr/` (one place per
+  method, with tests against round 7: `.cluster_env/run.sh python -m pytest alps_attr -q`).
+  Exploration goes into its own dated folders, never imported by the pipeline. When
+  round 9 stands, rounds 1–8 and gdirs v1–v8 move to `_archive/` in one step.
 - **The attribution is always conditional** (permutation runs), never against the full
   NAT ensemble. Use 5 states, the 1850 NAT volume quantiles: ens023 / 007 / 083 / 169 / 118.
 - Each config gets its own temp bias file; never share one between configs.
@@ -128,6 +133,12 @@ See `round7/README.md`, `round8/README.md`, `lmr_gdirs_v8_202610/README.md`, `ad
   and 8 were run with 192 HIST members; the next ensemble takes 197.
 - The folder is a git repository since 2026-12-27 (text files only, see `.gitignore`;
   remote `fmaussion/alps-attribution-private`). `.cluster_env/run.sh` exists.
+- `alps_attr/attribution.py` (2026-12-27): conditional share, share with the observed LIA
+  state, SNR, time of emergence. Reproduces round 7 (7 tests). Not rewritten yet: the LIA
+  outline comparison (`round6/lia_validation/validate.py`), merging of run outputs, figures.
+- The forcing build scripts in `data/` no longer read the old forcing round or round 5
+  (`glacier_weights.csv` and `elev.nc` are in the forcing folders). They still import
+  `climate_analysis/laprec.py`.
 
 ## notes/: the project log (moved verbatim from this file on 2026-11-02)
 
